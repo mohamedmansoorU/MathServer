@@ -42,13 +42,67 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
+```
 
+<html>
+    <head>
+        <title>Simple Webpage</title>
+    
+    </head>
+    <body>
+        
+        <h1 align="center">Churn Rate Calculator</h1>
+        <h2 align="center">U.Mohamed Mansoor(26018120)</h2>
+
+        <form method="POST">
+            {%csrf_token%}<br>
+
+            
+            <label>Lost customer:</label>
+            <input type="text" name="CustLost" value="{{lost}}" ><br><br>
+            <label>Initial customer:</label>
+            <input type="text" name="InitCust" value="{{init}}"><br><br>
+            <input type="submit" value="Calculate"><br><br>
+
+
+            <label>Churn Rate:</label>
+            <input type="text" name="ChurnRate" value="{{ChurnRate}}">
+
+
+
+
+
+        </form>
+    </body>
+</html> 
+
+views.py
+
+from django.shortcuts import render
+
+def calculate_rate(request):
+    
+    lost=float(request.POST.get("CustLost",'0'))
+    init=float(request.POST.get("InitCust",'0'))
+    ChurnRate = (lost/init)*100 if request.method == 'POST' else 0
+    print(f"Initial Customer: {init}numbers \n Lost Customer: {lost}numbers \n Churn Rate: {ChurnRate}")
+    return render(request, "mansapp/praba.html",{"init": init, "lost": lost, "ChurnRate": ChurnRate})
+
+urls.py
+
+from django.contrib import admin
+from django.urls import path
+from mansapp import views
+
+
+urlpatterns = [path('', views.calculate_rate, name='calculate_rate'),]
+```
 
 ## OUTPUT - SERVER SIDE:
-
+![alt text](image-1.png)
 
 ## OUTPUT - WEBPAGE:
-
+![alt text](image-2.png)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.
